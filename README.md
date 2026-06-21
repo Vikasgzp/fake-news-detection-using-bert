@@ -2,22 +2,52 @@
 
 ## Overview
 
-Fake news and misinformation have become significant challenges in the digital era. Social media platforms and online news portals allow information to spread rapidly, making it difficult to verify the authenticity of content.
+Fake news and misinformation have become major challenges in the digital era. Millions of news articles, social media posts, and online reports are shared daily, making it increasingly difficult to verify the authenticity of information.
 
-This project presents an AI-powered Fake News Detection System built using BERT (Bidirectional Encoder Representations from Transformers). The model is fine-tuned on a labeled news dataset and can classify a news article as either REAL or FAKE.
+This project presents an AI-powered Fake News Detection System built using a fine-tuned BERT (Bidirectional Encoder Representations from Transformers) model. The application analyzes the textual content of a news article and predicts whether it is **REAL** or **FAKE**.
 
-The application provides a simple web interface where users can enter a news article and receive an instant prediction along with confidence scores.
+The system leverages the power of transformer-based deep learning models to understand contextual relationships within text and provide accurate classification results in real time.
+
+---
+
+## Live Demo
+
+**Hugging Face Space**
+
+https://huggingface.co/spaces/Vikasgzp/fake-news-detector
+
+---
+
+## Model Repository
+
+The fine-tuned BERT model used in this project is hosted separately on Hugging Face Model Hub.
+
+**Model Link**
+
+https://huggingface.co/spaces/Vikasgzp/fake-news-detector/tree/main/model
+
+---
+
+## Training Repository
+
+The complete model training pipeline, including data preprocessing, tokenization, fine-tuning, and model export, is available in a separate repository.
+
+**Training Repository**
+
+https://github.com/Vikasgzp/fake-news-bert-training
 
 ---
 
 ## Features
 
-- Real-time fake news detection
-- Fine-tuned BERT transformer model
-- Confidence score generation
-- Interactive Streamlit web interface
-- Cloud deployment using Hugging Face Spaces
-- Fast and user-friendly prediction system
+* Real-time fake news classification
+* Fine-tuned BERT transformer model
+* Confidence score generation
+* Interactive Streamlit interface
+* Cloud deployment using Hugging Face Spaces
+* Dockerized application
+* Lightweight deployment architecture
+* User-friendly interface
 
 ---
 
@@ -25,118 +55,102 @@ The application provides a simple web interface where users can enter a news art
 
 ### Frontend
 
-- Streamlit
+* Streamlit
 
 ### Backend
 
-- Python
+* Python
 
 ### Deep Learning
 
-- PyTorch
-- Hugging Face Transformers
-- BERT Base Uncased
-
-### Data Processing
-
-- Pandas
-- NumPy
-- Scikit-Learn
+* PyTorch
+* Hugging Face Transformers
+* BERT Base Uncased
 
 ### Deployment
 
-- Hugging Face Spaces
-- Docker
-
----
-
-## Dataset
-
-The model was trained using two datasets:
-
-### Fake News Dataset
-
-- Fake.csv
-
-### Real News Dataset
-
-- True.csv
-
-Dataset preprocessing included:
-
-- Data cleaning
-- Missing value removal
-- Label encoding
-- Train-validation split
+* Hugging Face Spaces
+* Docker
 
 ---
 
 ## Model Architecture
 
-The project uses:
+The application uses a fine-tuned version of:
 
-BERT Base Uncased
+**BERT Base Uncased**
 
-Configuration:
+Model Specifications:
 
-- 12 Transformer Layers
-- 12 Attention Heads
-- Hidden Size: 768
-- Approximately 110 Million Parameters
+* 12 Transformer Encoder Layers
+* 12 Self-Attention Heads
+* Hidden Size: 768
+* Maximum Sequence Length: 512 Tokens
+* Approximately 110 Million Parameters
 
-The model is fine-tuned for binary classification:
+The final classification layer is fine-tuned for binary classification:
 
-Class 0 → REAL
-
-Class 1 → FAKE
-
----
-
-## Training Process
-
-### Data Preparation
-
-- Load datasets
-- Merge real and fake news
-- Assign labels
-- Split dataset into training and validation sets
-
-### Tokenization
-
-News articles are tokenized using the BERT tokenizer.
-
-### Fine-Tuning
-
-The pre-trained BERT model is fine-tuned on the fake news dataset using:
-
-- AdamW Optimizer
-- Cross Entropy Loss
-- Hugging Face Trainer API
-
-### Evaluation Metrics
-
-- Accuracy
-- Precision
-- Recall
-- F1 Score
+| Label | Class |
+| ----- | ----- |
+| 0     | REAL  |
+| 1     | FAKE  |
 
 ---
 
 ## System Workflow
 
+```text
 User Input
-↓
+     ↓
 BERT Tokenizer
-↓
+     ↓
 Token IDs
-↓
-BERT Transformer Layers
-↓
-Classification Head
-↓
-REAL / FAKE Prediction
-↓
-Confidence Score
+     ↓
+BERT Transformer
+     ↓
+Classification Layer
+     ↓
+Prediction
+     ↓
+REAL / FAKE
+```
+
+---
+
+## Repository Structure
+
+```text
+fake-news-bert-app/
+
+├── app.py
+├── Dockerfile
+├── requirements.txt
+└── README.md
+```
+
+---
+
+## Local Setup
+
+### Clone Repository
+
+```bash
+git clone https://github.com/Vikasgzp/fake-news-bert-app.git
+
+cd fake-news-bert-app
+```
+
+### Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Run Application
+
+```bash
+streamlit run app.py
+```
 
 ---
 
@@ -144,39 +158,57 @@ Confidence Score
 
 The application is deployed using:
 
-- Hugging Face Spaces
-- Streamlit
-- Docker
+* Hugging Face Spaces
+* Docker Containerization
+* Streamlit
 
-Users can access the application through a public web link without installing any software.
+The model is loaded directly from Hugging Face Model Hub during application startup.
+
+This approach keeps the repository lightweight while allowing easy model updates and deployment.
 
 ---
+
+## Project Highlights
+
+* Transformer-Based Deep Learning
+* Fine-Tuned BERT Model
+* Natural Language Processing
+* Binary Text Classification
+* Cloud Deployment
+* Dockerized Environment
+* Real-Time Prediction System
 
 ---
 
 ## Future Enhancements
 
-- Multi-language support
-- Explainable AI predictions
-- Fact-checking integration
-- RAG-based verification
-- Real-time news verification APIs
+* Multi-language Support
+* Explainable AI Predictions
+* Fact-Checking Integration
+* Retrieval-Augmented Generation (RAG)
+* Real-Time News Verification APIs
+* Knowledge Base Integration
 
 ---
 
 ## Authors
 
-Vikas Kushwaha CSE' 2027 NIT Jalandhar
+**Vikas Kushwaha** (23103163)
 
-Sai Kiran Reddy CSE' 2027 NIT Jalandhar
+**Sai Kiran Reddy** (23103156)
 
-Mehul CSE' 2027 NIT Jalandhar
+**Mehul** (23103093)
+
+Department of Computer Science and Engineering
+
+Dr. B. R. Ambedkar National Institute of Technology Jalandhar
 
 ---
 
 ## Supervisor
 
-Dr. Swarnima Singh Gautam
+**Dr. Swarnima Singh Gautam**
+
 Assistant Professor
 
 Department of Computer Science and Engineering
@@ -185,12 +217,14 @@ Dr. B. R. Ambedkar National Institute of Technology Jalandhar
 
 ---
 
-## Acknowledgements
+## Acknowledgement
 
-Special thanks to:
+We sincerely express our gratitude to **Dr. Swarnima Singh Gautam** for her valuable guidance, support, and encouragement throughout the development of this project.
 
-Dr. Swarnima Singh Gautam
+We also acknowledge **Dr. Gopendra** for his indirect guidance and support during the project.
 
-Dr. Gopendra
+---
 
-for their guidance and support throughout the project development.
+## License
+
+This project is intended for educational, academic, and research purposes.
